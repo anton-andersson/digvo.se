@@ -1,0 +1,19 @@
+---
+import { getNewsAlternates, NewsArticle, type NewsEntry } from '@/features/news';
+import type { Lang } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+type Props = { lang: Lang; entry: NewsEntry };
+const { lang, entry } = Astro.props;
+const alternates = await getNewsAlternates(entry);
+---
+
+<BaseLayout
+  lang={lang}
+  title={entry.data.title}
+  description={entry.data.summary}
+  alternates={alternates}
+  type="article"
+>
+  <NewsArticle entry={entry} lang={lang} />
+</BaseLayout>

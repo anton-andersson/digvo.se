@@ -1,0 +1,43 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import Card from '@/components/ui/Card.astro';
+import type { Lang } from '@/i18n/ui';
+import { getTranslator } from '@/i18n/utils';
+import { Image } from 'astro:assets';
+
+import { projectPath, type ProjectEntry } from '../api/get-projects';
+
+type Props = { entry: ProjectEntry; lang: Lang };
+const { entry, lang } = Astro.props;
+const t = getTranslator(lang);
+const href = projectPath(entry);
+const { title, summary, client, services, cover, coverAlt, date } = entry.data;
+---
+
+<Card href={href} padded={false} class="overflow-hidden">
+  {cover ? (
+    <Image src={cover} alt={coverAlt ?? ''} class="aspect-[16/9] w-full object-cover" />
+  ) : (
+    <div
+      aria-hidden="true"
+      class="flex aspect-[16/9] items-end bg-gradient-to-br from-brand-700 to-brand-950 p-6"
+    >
+      <span class="font-display text-2xl font-bold text-white/90">{client}</span>
+    </div>
+  )}
+  <div class="flex flex-1 flex-col p-6">
+    <p class="mb-2 text-sm text-ink-subtle">
+      {client} · {date.getFullYear()}
+    </p>
+    <h3 class="text-xl font-semibold group-hover:text-brand-800">
+      <a href={href}>{title}</a>
+    </h3>
+    <p class="mt-3 flex-1 text-ink-muted">{summary}</p>
+    <div class="mt-5 flex flex-wrap gap-2">
+      {services.map((s) => (
+        <Badge>{s}</Badge>
+      ))}
+    </div>
+    <span class="sr-only">{t('projects.viewProject')}</span>
+  </div>
+</Card>

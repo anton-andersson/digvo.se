@@ -1,0 +1,21 @@
+---
+import PageHeader from '@/components/ui/PageHeader.astro';
+import { ContactInfo } from '@/features/contact';
+import type { Lang } from '@/i18n/ui';
+import { routeAlternates, getTranslator } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = getTranslator(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('contact.meta.title')}
+  description={t('contact.meta.description')}
+  alternates={routeAlternates('contact')}
+>
+  <PageHeader title={t('contact.title')} lead={t('contact.lead')} />
+  <ContactInfo lang={lang} />
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+import type { GetStaticPaths } from 'astro';
+
+import ProjectEntryRoute from '@/app/routes/ProjectEntryRoute.astro';
+import { getProjectStaticPaths } from '@/features/projects';
+
+export const getStaticPaths = (() => getProjectStaticPaths('en')) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+---
+
+<ProjectEntryRoute lang="en" entry={entry} />

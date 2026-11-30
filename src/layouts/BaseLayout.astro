@@ -1,0 +1,55 @@
+---
+import '@/styles/global.css';
+
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import Seo from '@/components/seo/Seo.astro';
+import type { Lang } from '@/i18n/ui';
+import { getTranslator } from '@/i18n/utils';
+import type { Alternates } from '@/types/content';
+
+type Props = {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Path of this page in every language (drives hreflang + language switcher). */
+  alternates: Alternates;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+};
+
+const { lang, title, description, alternates, noindex, type } = Astro.props;
+const t = getTranslator(lang);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#193f40" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <Seo
+      title={title}
+      description={description}
+      lang={lang}
+      alternates={alternates}
+      noindex={noindex}
+      type={type}
+    />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white"
+    >
+      {t('site.skipToContent')}
+    </a>
+    <Header lang={lang} alternates={alternates} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

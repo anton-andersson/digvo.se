@@ -1,0 +1,39 @@
+---
+import { site } from '@/config/site';
+import type { Lang } from '@/i18n/ui';
+import { langs, localeTag } from '@/i18n/utils';
+import type { Alternates } from '@/types/content';
+
+type Props = {
+  title: string;
+  description: string;
+  lang: Lang;
+  alternates: Alternates;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+};
+
+const { title, description, lang, alternates, noindex = false, type = 'website' } = Astro.props;
+
+const fullTitle = title.includes(site.shortName) ? title : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const abs = (path: string) => new URL(path, Astro.site).href;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical.href} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+{langs.map((l) => (
+  <link rel="alternate" hreflang={l} href={abs(alternates[l])} />
+))}
+<link rel="alternate" hreflang="x-default" href={abs(alternates.sv)} />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical.href} />
+<meta property="og:locale" content={localeTag[lang].replace('-', '_')} />
+<meta name="twitter:card" content="summary_large_image" />

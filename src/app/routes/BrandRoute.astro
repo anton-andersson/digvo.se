@@ -1,0 +1,23 @@
+---
+import PageHeader from '@/components/ui/PageHeader.astro';
+import { StyleguideContent } from '@/features/styleguide';
+import type { Lang } from '@/i18n/ui';
+import { routeAlternates, getTranslator } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = getTranslator(lang);
+// noindex until the graphical profile is final.
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('brand.meta.title')}
+  description={t('brand.meta.description')}
+  alternates={routeAlternates('brand')}
+  noindex
+>
+  <PageHeader eyebrow="Digvo AB" title={t('brand.title')} lead={t('brand.lead')} />
+  <StyleguideContent lang={lang} />
+</BaseLayout>

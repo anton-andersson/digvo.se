@@ -1,0 +1,117 @@
+/*
+ * Digvo AB – global theme
+ * ---------------------------------------------------------------------------
+ * This is the ONE file to edit when the graphical profile changes.
+ * Every colour, font, radius and shadow used on the site is a token below.
+ * Components only use the generated utilities (e.g. `bg-brand-600`,
+ * `text-ink-muted`, `font-display`, `rounded-card`), never raw hex values.
+ * The style page (/grafisk-profil) reads these same variables, so it
+ * updates automatically.
+ *
+ * NOTE: All values are PLACEHOLDERS until the graphical profile is final.
+ */
+@import 'tailwindcss';
+
+/* `static` emits every token as a CSS variable, even unused ones (the style page reads them). */
+@theme static {
+  /* Brand – primary colour (placeholder: deep teal) */
+  --color-brand-50: #effaf9;
+  --color-brand-100: #d6f1ee;
+  --color-brand-200: #aee3de;
+  --color-brand-300: #7bcdc7;
+  --color-brand-400: #4bb0ab;
+  --color-brand-500: #2f9490;
+  --color-brand-600: #237674;
+  --color-brand-700: #1f5f5e;
+  --color-brand-800: #1c4c4c;
+  --color-brand-900: #193f40;
+  --color-brand-950: #0a2526;
+
+  /* Accent – secondary colour (placeholder: warm amber) */
+  --color-accent-50: #fff8eb;
+  --color-accent-100: #feeac7;
+  --color-accent-200: #fdd38a;
+  --color-accent-300: #fcb64d;
+  --color-accent-400: #fb9d24;
+  --color-accent-500: #f57b0b;
+  --color-accent-600: #d95806;
+  --color-accent-700: #b43a09;
+  --color-accent-800: #922d0e;
+  --color-accent-900: #78260f;
+
+  /* Neutrals / semantic surfaces */
+  --color-ink: #0f1a1c;
+  --color-ink-muted: #4a5a5e;
+  --color-ink-subtle: #7b8a8e;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f7f7;
+  --color-line: #dde5e6;
+
+  /* Typography (placeholder: system stacks – swap for brand fonts later) */
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Shape & depth */
+  --radius-card: 1rem;
+  --radius-button: 9999px;
+  --shadow-card: 0 1px 2px rgb(15 26 28 / 0.06), 0 8px 24px -12px rgb(15 26 28 / 0.18);
+
+  /* Layout */
+  --container-site: 72rem;
+}
+
+@layer base {
+  html {
+    @apply bg-surface font-sans text-ink antialiased;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-balance;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-brand-950;
+  }
+}
+
+/* Long-form Markdown content (news articles, project pages) */
+@layer components {
+  .prose-content {
+    @apply max-w-none space-y-5 text-lg leading-relaxed text-ink-muted;
+  }
+  .prose-content :where(h2) {
+    @apply mt-10 text-2xl font-semibold text-ink;
+  }
+  .prose-content :where(h3) {
+    @apply mt-8 text-xl font-semibold text-ink;
+  }
+  .prose-content :where(a) {
+    @apply font-medium text-brand-700 underline underline-offset-4 hover:text-brand-900;
+  }
+  .prose-content :where(ul) {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .prose-content :where(ol) {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  .prose-content :where(blockquote) {
+    @apply border-l-4 border-brand-300 pl-5 text-ink italic;
+  }
+  .prose-content :where(code) {
+    @apply rounded bg-surface-muted px-1.5 py-0.5 font-mono text-base text-ink;
+  }
+  .prose-content :where(img) {
+    @apply rounded-card;
+  }
+}

@@ -1,0 +1,25 @@
+---
+import PageHeader from '@/components/ui/PageHeader.astro';
+import Section from '@/components/ui/Section.astro';
+import { getProjects, ProjectList } from '@/features/projects';
+import type { Lang } from '@/i18n/ui';
+import { routeAlternates, getTranslator } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = getTranslator(lang);
+const entries = await getProjects(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('projects.meta.title')}
+  description={t('projects.meta.description')}
+  alternates={routeAlternates('projects')}
+>
+  <PageHeader title={t('projects.title')} lead={t('projects.lead')} />
+  <Section>
+    <ProjectList entries={entries} lang={lang} />
+  </Section>
+</BaseLayout>

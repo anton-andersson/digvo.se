@@ -1,0 +1,63 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Section from '@/components/ui/Section.astro';
+import { site } from '@/config/site';
+import type { Lang } from '@/i18n/ui';
+import { getTranslator } from '@/i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = getTranslator(lang);
+
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent(t('contact.mailSubject'))}`;
+const tel = `tel:${site.phone.replace(/\s/g, '')}`;
+---
+
+<Section>
+  <div class="grid gap-12 lg:grid-cols-2">
+    <dl class="grid gap-8 sm:grid-cols-2">
+      <div>
+        <dt class="text-sm font-semibold text-ink-subtle">{t('contact.email')}</dt>
+        <dd class="mt-2 text-lg">
+          <a href={mailto} class="hover:text-brand-800">
+            {site.email}
+          </a>
+        </dd>
+      </div>
+      <div>
+        <dt class="text-sm font-semibold text-ink-subtle">{t('contact.phone')}</dt>
+        <dd class="mt-2 text-lg">
+          <a href={tel} class="hover:text-brand-800">
+            {site.phone}
+          </a>
+        </dd>
+      </div>
+      <div>
+        <dt class="text-sm font-semibold text-ink-subtle">{t('contact.address')}</dt>
+        <dd class="mt-2 text-lg">
+          <address class="not-italic">
+            {site.name}
+            <br />
+            {site.address.street}
+            <br />
+            {site.address.postalCode} {site.address.city}
+            <br />
+            {site.address.country[lang]}
+          </address>
+        </dd>
+      </div>
+      <div>
+        <dt class="text-sm font-semibold text-ink-subtle">{t('contact.orgNr')}</dt>
+        <dd class="mt-2 text-lg">{site.orgNr}</dd>
+      </div>
+    </dl>
+
+    <div class="flex flex-col items-start justify-center rounded-card bg-brand-950 p-10 text-white">
+      <h2 class="text-2xl font-bold">{t('contact.title')}</h2>
+      <p class="mt-3 text-brand-100">{t('contact.lead')}</p>
+      <Button href={mailto} variant="accent" class="mt-8">
+        {t('contact.cta')}
+      </Button>
+    </div>
+  </div>
+</Section>

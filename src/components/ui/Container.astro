@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+import { cn } from '@/lib/cn';
+
+type Props = HTMLAttributes<'div'>;
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class={cn('mx-auto w-full max-w-site px-5 sm:px-8', className)} {...rest}>
+  <slot />
+</div>

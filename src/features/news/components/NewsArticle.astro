@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+
+import Badge from '@/components/ui/Badge.astro';
+import Container from '@/components/ui/Container.astro';
+import type { Lang } from '@/i18n/ui';
+import { localizePath, getTranslator } from '@/i18n/utils';
+import { formatDate, toIsoDate } from '@/lib/format-date';
+import { Image } from 'astro:assets';
+
+import type { NewsEntry } from '../api/get-news';
+
+type Props = { entry: NewsEntry; lang: Lang };
+const { entry, lang } = Astro.props;
+const t = getTranslator(lang);
+const { Content } = await render(entry);
+---
+
+<article class="py-14 sm:py-20">
+  <Container class="max-w-3xl">
+    <a
+      href={localizePath('news', lang)}
+      class="text-sm font-semibold text-brand-700 hover:text-brand-900"
+    >
+      ← {t('news.back')}
+    </a>
+    <header class="mt-8 mb-10">
+      <div class="mb-4 flex flex-wrap items-center gap-2 text-sm text-ink-subtle">
+        <span>{t('common.publishedOn')}</span>
+        <time datetime={toIsoDate(entry.data.date)}>{formatDate(entry.data.date, lang)}</time>
+        {entry.data.tags.map((tag) => (
+          <Badge tone="neutral">{tag}</Badge>
+        ))}
+      </div>
+      <h1 class="text-4xl font-bold sm:text-5xl">{entry.data.title}</h1>
+      <p class="mt-5 text-xl text-ink-muted">{entry.data.summary}</p>
+    </header>
+    {entry.data.cover && (
+      <Image src={entry.data.cover} alt={entry.data.coverAlt ?? ''} class="mb-10 rounded-card" />
+    )}
+    <div class="prose-content">
+      <Content />
+    </div>
+  </Container>
+</article>

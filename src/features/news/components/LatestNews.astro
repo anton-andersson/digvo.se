@@ -1,0 +1,25 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Section from '@/components/ui/Section.astro';
+import type { Lang } from '@/i18n/ui';
+import { localizePath, getTranslator } from '@/i18n/utils';
+
+import { getLatestNews } from '../api/get-news';
+
+import NewsList from './NewsList.astro';
+
+type Props = { lang: Lang; limit?: number };
+const { lang, limit = 3 } = Astro.props;
+const t = getTranslator(lang);
+const entries = await getLatestNews(lang, limit);
+---
+
+<Section>
+  <div class="mb-10 flex items-end justify-between gap-4">
+    <h2 class="text-3xl font-bold">{t('home.latestNews')}</h2>
+    <Button href={localizePath('news', lang)} variant="ghost">
+      {t('home.allNews')} →
+    </Button>
+  </div>
+  <NewsList entries={entries} lang={lang} />
+</Section>

@@ -1,0 +1,37 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import type { Lang } from '@/i18n/ui';
+import { localizePath, getTranslator } from '@/i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = getTranslator(lang);
+---
+
+<section class="relative isolate overflow-hidden bg-brand-950 text-white">
+  <div
+    aria-hidden="true"
+    class="absolute -top-40 -right-40 -z-10 size-[36rem] rounded-full bg-brand-600/40 blur-3xl"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="absolute -bottom-48 -left-24 -z-10 size-[28rem] rounded-full bg-accent-500/20 blur-3xl"
+  ></div>
+
+  <Container class="py-24 sm:py-32 lg:py-40">
+    <p class="mb-5 text-sm font-semibold tracking-widest text-accent-300 uppercase">
+      {t('home.hero.eyebrow')}
+    </p>
+    <h1 class="max-w-4xl text-4xl leading-tight font-bold sm:text-6xl">{t('home.hero.title')}</h1>
+    <p class="mt-6 max-w-2xl text-lg text-brand-100 sm:text-xl">{t('home.hero.lead')}</p>
+    <div class="mt-10 flex flex-wrap gap-4">
+      <Button href={localizePath('projects', lang)} variant="accent">
+        {t('home.hero.ctaPrimary')}
+      </Button>
+      <Button href={localizePath('contact', lang)} variant="outline-light">
+        {t('home.hero.ctaSecondary')}
+      </Button>
+    </div>
+  </Container>
+</section>

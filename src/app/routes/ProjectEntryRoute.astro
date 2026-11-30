@@ -1,0 +1,19 @@
+---
+import { getProjectAlternates, ProjectArticle, type ProjectEntry } from '@/features/projects';
+import type { Lang } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+type Props = { lang: Lang; entry: ProjectEntry };
+const { lang, entry } = Astro.props;
+const alternates = await getProjectAlternates(entry);
+---
+
+<BaseLayout
+  lang={lang}
+  title={entry.data.title}
+  description={entry.data.summary}
+  alternates={alternates}
+  type="article"
+>
+  <ProjectArticle entry={entry} lang={lang} />
+</BaseLayout>

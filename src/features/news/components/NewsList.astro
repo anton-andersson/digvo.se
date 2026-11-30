@@ -1,0 +1,24 @@
+---
+import type { Lang } from '@/i18n/ui';
+import { getTranslator } from '@/i18n/utils';
+
+import type { NewsEntry } from '../api/get-news';
+
+import NewsCard from './NewsCard.astro';
+
+type Props = { entries: NewsEntry[]; lang: Lang };
+const { entries, lang } = Astro.props;
+const t = getTranslator(lang);
+---
+
+{entries.length ? (
+  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {entries.map((entry) => (
+      <li class="flex">
+        <NewsCard entry={entry} lang={lang} />
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="text-ink-muted">{t('news.empty')}</p>
+)}

@@ -1,0 +1,12 @@
+---
+import type { GetStaticPaths } from 'astro';
+
+import NewsEntryRoute from '@/app/routes/NewsEntryRoute.astro';
+import { getNewsStaticPaths } from '@/features/news';
+
+export const getStaticPaths = (() => getNewsStaticPaths('en')) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+---
+
+<NewsEntryRoute lang="en" entry={entry} />

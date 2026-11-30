@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+import { cn } from '@/lib/cn';
+
+type Props = HTMLAttributes<'article'> & { href?: string; padded?: boolean };
+const { href, padded = true, class: className, ...rest } = Astro.props;
+---
+
+<article
+  class={cn(
+    'group relative flex flex-col rounded-card border border-line bg-surface shadow-card transition hover:-translate-y-0.5 hover:border-brand-300',
+    padded && 'p-6',
+    className,
+  )}
+  {...rest}
+>
+  <slot />
+  {href && <a href={href} class="absolute inset-0 rounded-card" aria-hidden="true" tabindex="-1" />}
+</article>

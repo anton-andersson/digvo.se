@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+import { cn } from '@/lib/cn';
+
+import Container from './Container.astro';
+
+type Props = HTMLAttributes<'section'> & { muted?: boolean };
+const { class: className, muted = false, ...rest } = Astro.props;
+---
+
+<section class={cn('py-16 sm:py-24', muted && 'bg-surface-muted', className)} {...rest}>
+  <Container>
+    <slot />
+  </Container>
+</section>

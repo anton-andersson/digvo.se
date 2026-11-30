@@ -1,0 +1,55 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Logo from '@/components/ui/Logo.astro';
+import type { Lang } from '@/i18n/ui';
+import { localizePath, getTranslator } from '@/i18n/utils';
+import { cn } from '@/lib/cn';
+import type { Alternates } from '@/types/content';
+
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { MobileMenu } from './MobileMenu';
+import { buildNav } from './nav';
+
+type Props = { lang: Lang; alternates: Alternates };
+const { lang, alternates } = Astro.props;
+const t = getTranslator(lang);
+const items = buildNav(lang, Astro.url.pathname);
+---
+
+<header class="sticky top-0 z-50 border-b border-line/80 bg-surface/90 backdrop-blur">
+  <Container class="flex h-16 items-center justify-between gap-6">
+    <a href={localizePath('home', lang)} class="text-ink" aria-label={t('nav.home')}>
+      <Logo />
+    </a>
+
+    <nav class="hidden md:block" aria-label={t('nav.menu')}>
+      <ul class="flex items-center gap-1">
+        {items.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={item.active ? 'page' : undefined}
+              class={cn(
+                'rounded-full px-4 py-2 text-sm font-medium transition-colors',
+                item.active ? 'text-brand-800' : 'text-ink-muted hover:text-ink',
+              )}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <LanguageSwitcher lang={lang} alternates={alternates} />
+      <div class="md:hidden">
+        <MobileMenu
+          client:media="(max-width: 767px)"
+          items={items}
+          labels={{ open: t('nav.menu'), close: t('nav.closeMenu') }}
+        />
+      </div>
+    </div>
+  </Container>
+</header>

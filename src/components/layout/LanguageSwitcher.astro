@@ -1,0 +1,29 @@
+---
+import type { Lang } from '@/i18n/ui';
+import { languages } from '@/i18n/ui';
+import { langs, getTranslator } from '@/i18n/utils';
+import { cn } from '@/lib/cn';
+import type { Alternates } from '@/types/content';
+
+type Props = { lang: Lang; alternates: Alternates; class?: string };
+const { lang, alternates, class: className } = Astro.props;
+const t = getTranslator(lang);
+---
+
+<nav aria-label={t('nav.language')} class={cn('flex items-center gap-1 text-sm', className)}>
+  {langs.map((l) => (
+    <a
+      href={alternates[l]}
+      hreflang={l}
+      lang={l}
+      aria-current={l === lang ? 'true' : undefined}
+      title={languages[l]}
+      class={cn(
+        'rounded-full px-2.5 py-1 font-semibold uppercase transition-colors',
+        l === lang ? 'bg-brand-50 text-brand-800' : 'text-ink-subtle hover:text-ink',
+      )}
+    >
+      {l}
+    </a>
+  ))}
+</nav>

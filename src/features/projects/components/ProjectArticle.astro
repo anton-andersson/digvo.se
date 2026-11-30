@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+
+import Badge from '@/components/ui/Badge.astro';
+import Container from '@/components/ui/Container.astro';
+import type { Lang } from '@/i18n/ui';
+import { localizePath, getTranslator } from '@/i18n/utils';
+import { Image } from 'astro:assets';
+
+import type { ProjectEntry } from '../api/get-projects';
+
+type Props = { entry: ProjectEntry; lang: Lang };
+const { entry, lang } = Astro.props;
+const t = getTranslator(lang);
+const { Content } = await render(entry);
+const { title, summary, client, services, date, cover, coverAlt, url } = entry.data;
+---
+
+<article class="py-14 sm:py-20">
+  <Container class="max-w-4xl">
+    <a
+      href={localizePath('projects', lang)}
+      class="text-sm font-semibold text-brand-700 hover:text-brand-900"
+    >
+      ← {t('projects.back')}
+    </a>
+    <header class="mt-8 mb-10">
+      <h1 class="text-4xl font-bold sm:text-5xl">{title}</h1>
+      <p class="mt-5 text-xl text-ink-muted">{summary}</p>
+      <dl class="mt-8 grid gap-6 border-y border-line py-6 sm:grid-cols-3">
+        <div>
+          <dt class="text-sm text-ink-subtle">{t('projects.client')}</dt>
+          <dd class="mt-1 font-semibold">
+            {url ? (
+              <a href={url} class="hover:text-brand-800">
+                {client}
+              </a>
+            ) : (
+              client
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-sm text-ink-subtle">{t('projects.year')}</dt>
+          <dd class="mt-1 font-semibold">{date.getFullYear()}</dd>
+        </div>
+        <div>
+          <dt class="text-sm text-ink-subtle">{t('projects.services')}</dt>
+          <dd class="mt-1 flex flex-wrap gap-2">
+            {services.map((s) => (
+              <Badge>{s}</Badge>
+            ))}
+          </dd>
+        </div>
+      </dl>
+    </header>
+    {cover && <Image src={cover} alt={coverAlt ?? ''} class="mb-10 rounded-card" />}
+    <div class="prose-content max-w-3xl">
+      <Content />
+    </div>
+  </Container>
+</article>

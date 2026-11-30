@@ -1,0 +1,23 @@
+---
+import { Hero } from '@/features/home';
+import { LatestNews } from '@/features/news';
+import { FeaturedProjects } from '@/features/projects';
+import type { Lang } from '@/i18n/ui';
+import { routeAlternates, getTranslator } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = getTranslator(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('home.meta.title')}
+  description={t('home.meta.description')}
+  alternates={routeAlternates('home')}
+>
+  <Hero lang={lang} />
+  <LatestNews lang={lang} />
+  <FeaturedProjects lang={lang} />
+</BaseLayout>

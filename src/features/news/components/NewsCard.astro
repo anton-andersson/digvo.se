@@ -1,0 +1,28 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import Card from '@/components/ui/Card.astro';
+import type { Lang } from '@/i18n/ui';
+import { getTranslator } from '@/i18n/utils';
+import { formatDate, toIsoDate } from '@/lib/format-date';
+
+import { newsPath, type NewsEntry } from '../api/get-news';
+
+type Props = { entry: NewsEntry; lang: Lang };
+const { entry, lang } = Astro.props;
+const t = getTranslator(lang);
+const href = newsPath(entry);
+---
+
+<Card href={href}>
+  <div class="mb-4 flex flex-wrap items-center gap-2 text-sm text-ink-subtle">
+    <time datetime={toIsoDate(entry.data.date)}>{formatDate(entry.data.date, lang)}</time>
+    {entry.data.tags.map((tag) => (
+      <Badge tone="neutral">{tag}</Badge>
+    ))}
+  </div>
+  <h3 class="text-xl font-semibold group-hover:text-brand-800">
+    <a href={href}>{entry.data.title}</a>
+  </h3>
+  <p class="mt-3 flex-1 text-ink-muted">{entry.data.summary}</p>
+  <span class="mt-5 text-sm font-semibold text-brand-700">{t('news.readMore')} →</span>
+</Card>

@@ -1,0 +1,24 @@
+---
+import type { Lang } from '@/i18n/ui';
+import { getTranslator } from '@/i18n/utils';
+
+import type { ProjectEntry } from '../api/get-projects';
+
+import ProjectCard from './ProjectCard.astro';
+
+type Props = { entries: ProjectEntry[]; lang: Lang };
+const { entries, lang } = Astro.props;
+const t = getTranslator(lang);
+---
+
+{entries.length ? (
+  <ul class="grid gap-8 md:grid-cols-2">
+    {entries.map((entry) => (
+      <li class="flex [&>*]:flex-1">
+        <ProjectCard entry={entry} lang={lang} />
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="text-ink-muted">{t('projects.empty')}</p>
+)}
