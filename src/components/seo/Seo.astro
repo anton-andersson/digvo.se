@@ -1,5 +1,5 @@
 ---
-import { site } from '@/config/site';
+import { isProductionSite, site } from '@/config/site';
 import type { Lang } from '@/i18n/ui';
 import { langs, localeTag } from '@/i18n/utils';
 import type { Alternates } from '@/types/content';
@@ -17,13 +17,15 @@ const { title, description, lang, alternates, noindex = false, type = 'website' 
 
 const fullTitle = title.includes(site.shortName) ? title : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Staging and other non-production builds must never be indexed.
+const blockIndexing = noindex || !isProductionSite(Astro.site);
 const abs = (path: string) => new URL(path, Astro.site).href;
 ---
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical.href} />
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+{blockIndexing && <meta name="robots" content="noindex, nofollow" />}
 
 {langs.map((l) => (
   <link rel="alternate" hreflang={l} href={abs(alternates[l])} />

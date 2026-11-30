@@ -34,6 +34,10 @@ jobs:
       - run: pnpm lint
 
       - run: pnpm build # astro check + astro build -> dist/
+        env:
+          # Public URL of this deployment. Set to https://digvo.se when going live
+          # (and change the custom domain under Settings -> Pages).
+          SITE_URL: https://staging.digvo.se
 
       - uses: actions/configure-pages@v6
 

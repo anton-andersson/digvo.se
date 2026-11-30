@@ -4,8 +4,13 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
+// Production URL. Builds for any other URL (e.g. staging) are kept out of search engines,
+// see src/pages/robots.txt.ts and src/components/seo/Seo.astro.
+const PRODUCTION_URL = 'https://digvo.se';
+const site = process.env.SITE_URL ?? PRODUCTION_URL;
+
 export default defineConfig({
-  site: 'https://digvo.se',
+  site,
   trailingSlash: 'ignore',
   i18n: {
     defaultLocale: 'sv',

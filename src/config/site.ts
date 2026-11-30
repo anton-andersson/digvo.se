@@ -23,6 +23,9 @@ export const site = {
   },
 } as const;
 
+/** True when building for the production domain (not staging or a local preview). */
+export const isProductionSite = (url: URL | undefined): boolean => url?.origin === site.url;
+
 /** Main navigation, in display order. */
 export const mainNav: { key: RouteKey; labelKey: UiKey }[] = [
   { key: 'news', labelKey: 'nav.news' },
